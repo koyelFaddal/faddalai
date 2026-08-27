@@ -22,9 +22,11 @@ export default function Header({
       <BrandMark compact onClick={onReset} />
       <ServiceDropdown activeMenu={activeMenu} mobile onSelect={onSelectMenu} visible={Boolean(activeMenu)} />
       <button
+        aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
         className={`text-slate-600 hover:bg-slate-100 rounded-lg ${mobileMenuOpen ? "hidden" : ""}`}
         id="menu-toggle"
         onClick={onMenuToggle}
+        type="button"
       >
         <div className="w-10 h-10 flex items-center justify-center rounded-full hover:bg-slate-100 transition-all duration-200">
           <Icon className="text-[28px] text-slate-700" name="menu" />

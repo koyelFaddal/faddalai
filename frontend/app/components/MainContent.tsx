@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import dynamic from "next/dynamic";
 import Icon from "../components/Icon";
 import SupportPage from "./support/page";
-import RawHtmlSection from "../sections/RawHtmlSection";
-import { generatedSectionHtml } from "../sections/content/generatedSections";
+
+const GeneratedPageContent = dynamic(() => import("./GeneratedPageContent"));
 
 type MainContentProps = {
   activePage: string;
@@ -82,9 +83,13 @@ function Hero({ hidden, onSelectMenu }: { hidden: boolean; onSelectMenu: (id: st
     };
 
     syncPlaceholder();
-    const intervalId = window.setInterval(syncPlaceholder, 500);
+    window.addEventListener("storage", syncPlaceholder);
+    window.addEventListener("faddal-lead-updated", syncPlaceholder);
 
-    return () => window.clearInterval(intervalId);
+    return () => {
+      window.removeEventListener("storage", syncPlaceholder);
+      window.removeEventListener("faddal-lead-updated", syncPlaceholder);
+    };
   }, []);
 
   return (
@@ -139,8 +144,6 @@ function DerivedSection({ page }: { page: keyof typeof derivedPages }) {
 }
 
 export default function MainContent({ activePage, serviceDropdownVisible, onSelectMenu }: MainContentProps) {
-  const sectionHtml = generatedSectionHtml[activePage];
-
   useEffect(() => {
     const hero = document.getElementById("hero-section");
     const mainContent = document.getElementById("main-content");
@@ -177,7 +180,7 @@ export default function MainContent({ activePage, serviceDropdownVisible, onSele
   return (
     <div className="flex-1 inner-page-scroll" id="main-content">
       <Hero hidden={Boolean(activePage)} onSelectMenu={onSelectMenu} />
-      {activePage ? activePage === "Support" ? <SupportPage /> : sectionHtml ? <RawHtmlSection html={sectionHtml} /> : <DerivedSection page={activePage as keyof typeof derivedPages} /> : null}
+      {activePage ? activePage === "Support" ? <SupportPage /> : activePage in derivedPages ? <DerivedSection page={activePage as keyof typeof derivedPages} /> : <GeneratedPageContent activePage={activePage} /> : null}
     </div>
   );
 }

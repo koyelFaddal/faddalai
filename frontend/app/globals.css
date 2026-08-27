@@ -1,12 +1,9 @@
-﻿@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@300..700&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 body {
-            font-family: 'Inter', sans-serif;
+            font-family: var(--font-inter), sans-serif;
             background-color: #f8f9ff;
             color: #0b1c30;
             overflow-x: hidden;
@@ -26,6 +23,7 @@ body {
         }
 
         .material-symbols-outlined {
+            font-family: var(--font-material-symbols);
             font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
             vertical-align: middle;
         }
@@ -85,6 +83,14 @@ body {
         .inner-page-scroll::-webkit-scrollbar-thumb {
             background: rgba(0, 0, 0, 0.05);
             border-radius: 10px;
+        }
+
+        .font-inter-local {
+            font-family: var(--font-inter), sans-serif;
+        }
+
+        .font-space-grotesk-local {
+            font-family: var(--font-space-grotesk), sans-serif;
         }
 
         @media (max-width: 1023px) {
@@ -658,7 +664,7 @@ body {
             border-radius: 1rem;
             padding: 0.72rem 0.85rem;
             text-align: left;
-            font-family: 'Space Grotesk', sans-serif;
+            font-family: var(--font-space-grotesk), sans-serif;
             font-size: 0.78rem;
             font-weight: 700;
             color: rgb(71 85 105);

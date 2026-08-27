@@ -24,8 +24,12 @@ export default function BrandMark({ compact = false, onClick }: BrandMarkProps) 
       <img
         alt="Faddal AI"
         className="absolute inset-0"
-        src={withPublicBasePath("/asset/logos/faddalai_logo.png")}
+        decoding="async"
+        height={205}
+        loading="eager"
+        src={withPublicBasePath("/asset/logos/faddalai_logo_optimized.webp")}
         style={imageStyle}
+        width={392}
       />
     </div>
   );

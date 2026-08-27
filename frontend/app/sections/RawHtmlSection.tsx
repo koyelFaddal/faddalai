@@ -70,8 +70,29 @@ const prefixPublicAssetUrls = (value: string) => {
     .replace(/url\((["']?)\/(asset|assets)\//g, `url($1${publicBasePath}/$2/`);
 };
 
-const fallbackJobImage = withPublicBasePath("/asset/about/career/5.png");
-const fallbackResourceImage = withPublicBasePath("/asset/ai_resource_3.png");
+const optimizeImageLoading = (value: string) => {
+  let imageIndex = 0;
+
+  return value.replace(/<img\b[^>]*>/gi, (originalTag) => {
+    let tag = originalTag;
+    const isPrimaryImage = imageIndex === 0;
+    imageIndex += 1;
+
+    if (!/\salt\s*=/i.test(tag)) tag = tag.replace(/^<img\b/i, '<img alt=""');
+    if (!/\sdecoding\s*=/i.test(tag)) tag = tag.replace(/^<img\b/i, '<img decoding="async"');
+    if (!/\sloading\s*=/i.test(tag)) {
+      tag = tag.replace(/^<img\b/i, `<img loading="${isPrimaryImage ? "eager" : "lazy"}"`);
+    }
+    if (isPrimaryImage && !/\sfetchpriority\s*=/i.test(tag)) {
+      tag = tag.replace(/^<img\b/i, '<img fetchpriority="high"');
+    }
+
+    return tag;
+  });
+};
+
+const fallbackJobImage = withPublicBasePath("/asset/about/career/5.webp");
+const fallbackResourceImage = withPublicBasePath("/asset/ai_resource_3.webp");
 
 const escapeHtml = (value: unknown) =>
   String(value ?? "")
@@ -123,7 +144,7 @@ const renderResourceCard = (resource: PublicResource) => {
                                     class="w-full h-full object-cover"
                                     src="${escapeHtml(resolveResourceImage(resource))}" />
                             </div>
-                            <h5 class="font-bold text-slate-900 mb-2 font-['Space_Grotesk']">${escapeHtml(title)}</h5>
+                            <h5 class="font-bold text-slate-900 mb-2 font-space-grotesk-local">${escapeHtml(title)}</h5>
                             <p class="text-xs text-slate-500 mb-6 leading-relaxed">${escapeHtml(description)}</p>
                             <div
                                 class="pt-4 border-t border-slate-100 flex items-center justify-between text-[10px] font-bold text-slate-400 uppercase tracking-widest">
@@ -142,7 +163,7 @@ const renderJobCard = (job: PublicJob) => {
   return `<div class="p-8 bg-white border border-slate-100 rounded-[2.5rem] hover:border-primary/20 hover:shadow-2xl transition-all group">
                             <div class="flex justify-between items-start mb-6">
                                 <div>
-                                    <h4 class="text-2xl font-bold text-slate-900 font-['Space_Grotesk']">${escapeHtml(title)}</h4>
+                                    <h4 class="text-2xl font-bold text-slate-900 font-space-grotesk-local">${escapeHtml(title)}</h4>
                                     <p class="text-xs text-primary font-bold uppercase tracking-widest mt-1">${escapeHtml(workLocation)}</p>
                                 </div>
                                 <span class="px-3 py-1 bg-primary/10 text-primary text-[10px] font-bold rounded-full">ACTIVE</span>
@@ -193,7 +214,7 @@ const toFieldName = (value: string, fallback: string) => {
 
 export default function RawHtmlSection({ html }: RawHtmlSectionProps) {
   const rootRef = useRef<HTMLDivElement>(null);
-  const preparedHtml = prefixPublicAssetUrls(html);
+  const preparedHtml = optimizeImageLoading(prefixPublicAssetUrls(html));
 
   useEffect(() => {
     const root = rootRef.current;

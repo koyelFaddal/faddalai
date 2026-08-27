@@ -76,12 +76,12 @@ module.exports = {
         "container-max": "1280px",
       },
       fontFamily: {
-        "label-caps": ["Inter", "sans-serif"],
-        h1: ["Space Grotesk", "sans-serif"],
-        h2: ["Space Grotesk", "sans-serif"],
-        "body-md": ["Inter", "sans-serif"],
-        h3: ["Space Grotesk", "sans-serif"],
-        "body-lg": ["Inter", "sans-serif"],
+        "label-caps": ["var(--font-inter)", "sans-serif"],
+        h1: ["var(--font-space-grotesk)", "sans-serif"],
+        h2: ["var(--font-space-grotesk)", "sans-serif"],
+        "body-md": ["var(--font-inter)", "sans-serif"],
+        h3: ["var(--font-space-grotesk)", "sans-serif"],
+        "body-lg": ["var(--font-inter)", "sans-serif"],
       },
       fontSize: {
         "label-caps": ["12px", { lineHeight: "1.0", letterSpacing: "0.1em", fontWeight: "600" }],

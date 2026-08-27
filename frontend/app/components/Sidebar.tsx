@@ -61,6 +61,7 @@ const saveLeadLocally = (lead: LeadUser) => {
   writeCookie(LEAD_COOKIE_NAME, lead.name);
   writeCookie(LEAD_COOKIE_EMAIL, lead.email);
   window.localStorage.setItem(LEAD_STORAGE_KEY, JSON.stringify(lead));
+  window.dispatchEvent(new CustomEvent("faddal-lead-updated"));
 };
 
 const readLeadFromCookies = (): LeadUser | null => {
@@ -248,7 +249,7 @@ export default function Sidebar({ activeContentTitle: routeActiveContentTitle, a
       <aside className={`fixed left-0 top-0 h-full flex flex-col bg-white/95 lg:bg-white/80 backdrop-blur-xl w-72 lg:w-64 border-r border-slate-200/50 shadow-[30px_0_60px_-15px_rgba(0,0,0,0.03)] z-[50] ${mobileMenuOpen ? "active" : ""}`} id="side-nav">
         <header className="lg:hidden flex items-center justify-between px-6 py-4 bg-white/80 backdrop-blur-xl border-b border-slate-200/50 sticky top-0 z-50">
           <button className="relative flex items-center overflow-hidden" onClick={handleResetView} type="button" aria-label="Faddal AI" style={{ height: 40, width: 150 }}>
-            <img alt="Faddal AI" className="absolute inset-0" src={withPublicBasePath("/asset/logos/faddalai_logo.png")} style={{ height: "100%", width: "100%", objectFit: "contain", objectPosition: "left center" }} />
+            <img alt="Faddal AI" className="absolute inset-0" decoding="async" height={205} loading="eager" src={withPublicBasePath("/asset/logos/faddalai_logo_optimized.webp")} style={{ height: "100%", width: "100%", objectFit: "contain", objectPosition: "left center" }} width={392} />
           </button>
           <button aria-label="Close menu" className="lg:hidden w-10 h-10 flex items-center justify-center text-slate-500 hover:bg-slate-100 transition-colors z-50" onClick={onClose} type="button">
             <MaterialIcon className="!text-[24px]" name="close" />
