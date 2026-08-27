@@ -8,6 +8,7 @@ import SocialIcons from "./SocialIcons";
 import { menuItems, staticMenuItems, SubMenuItem } from "../utils/menuData";
 
 type SidebarProps = {
+  activeContentTitle: string;
   activeMenu: string | null;
   mobileMenuOpen: boolean;
   onClose: () => void;
@@ -140,8 +141,8 @@ function SubmenuButton({
   );
 }
 
-export default function Sidebar({ activeMenu, mobileMenuOpen, onClose, onReset, onSelectMenu, onUpdateContent }: SidebarProps) {
-  const [aboutOpen, setAboutOpen] = useState(false);
+export default function Sidebar({ activeContentTitle: routeActiveContentTitle, activeMenu, mobileMenuOpen, onClose, onReset, onSelectMenu, onUpdateContent }: SidebarProps) {
+  const [aboutOpen, setAboutOpen] = useState(routeActiveContentTitle === "About" || routeActiveContentTitle.startsWith("About ") || ["Partners", "Media & Press", "Our Team", "Our Chief AI Strategist", "Careers"].includes(routeActiveContentTitle));
   const [expandedMenu, setExpandedMenu] = useState<string | null>(activeMenu);
   const [leadUser, setLeadUser] = useState<LeadUser | null>(null);
   const [checkingUser, setCheckingUser] = useState(true);
@@ -149,12 +150,19 @@ export default function Sidebar({ activeMenu, mobileMenuOpen, onClose, onReset, 
   const [leadEmail, setLeadEmail] = useState("");
   const [leadLoading, setLeadLoading] = useState(false);
   const [leadError, setLeadError] = useState("");
-  const [activeContentTitle, setActiveContentTitle] = useState("");
+  const [activeContentTitle, setActiveContentTitle] = useState(routeActiveContentTitle);
   const visibleMenu = activeMenu || expandedMenu;
 
   useEffect(() => {
     setExpandedMenu(activeMenu);
   }, [activeMenu]);
+
+  useEffect(() => {
+    setActiveContentTitle(routeActiveContentTitle);
+    if (routeActiveContentTitle === "About" || routeActiveContentTitle.startsWith("About ") || ["Partners", "Media & Press", "Our Team", "Our Chief AI Strategist", "Careers"].includes(routeActiveContentTitle)) {
+      setAboutOpen(true);
+    }
+  }, [routeActiveContentTitle]);
 
   useEffect(() => {
     const localLead = readLeadFromCookies() || readLeadFromStorage();
@@ -182,8 +190,6 @@ export default function Sidebar({ activeMenu, mobileMenuOpen, onClose, onReset, 
 
   const handleStaticContent = (title: string) => {
     setActiveContentTitle(title);
-    setExpandedMenu(null);
-    onReset();
     onUpdateContent(title);
     scrollContentToTop();
   };
@@ -283,8 +289,7 @@ export default function Sidebar({ activeMenu, mobileMenuOpen, onClose, onReset, 
           <div className="pr-0.5" id="menu-about">
             <button className={`w-full flex items-center gap-3 px-3 py-1.5 hover:bg-[#5D5CFF]/5 hover:text-[#5D5CFF] transition-all duration-200 rounded-lg font-h1 text-sm tracking-tight font-semibold ${activeContentTitle === "About" || staticMenuItems.find((item) => item.title === "About")?.children?.some((item) => submenuContainsTitle(item, activeContentTitle)) ? "bg-[#5D5CFF]/10 text-primary" : "text-slate-600"}`} onClick={() => {
               setActiveContentTitle("About");
-              setExpandedMenu(null);
-              onReset();
+              onUpdateContent("About");
               setAboutOpen((value) => !value);
               scrollContentToTop();
             }} type="button">
